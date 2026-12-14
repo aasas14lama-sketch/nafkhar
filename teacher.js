@@ -6,8 +6,10 @@ const time = t => new Date(t).toLocaleString("ar-EG", { day: "numeric", month: "
 const plain = s => String(s).replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 const rate = l => l.length ? Math.round(l.filter(r => r.finished_at).length / l.length * 100) : 0;
 let rows = [], filter = "all", current = null, cardUrl = "", slides = [], at = 0, auto, busy = false;
-let key = demo ? null : new URLSearchParams(location.hash.slice(1)).get("t");
+let key = demo ? null : new URLSearchParams(location.hash.slice(1)).get("t")?.trim();
 try { if (key) { localStorage.qamraKey = key; history.replaceState(null, "", location.pathname); } else if (!demo) key = localStorage.qamraKey; } catch {}
+
+addEventListener("hashchange", () => location.reload());
 
 const sample = () => {
   const t = m => new Date(Date.now() - m * 60000).toISOString(), a = (n, k) => packArt(n, Array.from({ length: ARTS[n].n }, (_, i) => i ? 1 + (i * k) % 35 : 0));
