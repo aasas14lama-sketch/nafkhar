@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>لوحة المعلمة · نفخرُ بها</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"><link rel="stylesheet" href="style.css?v=24"><link rel="stylesheet" href="teacher.css?v=24"></head><body>
+<main id="app">
+<div class="top"><h2>لوحة المعلمة قمراء</h2><button class="alt" id="re">تحديث</button></div>
+<p id="info" role="status"></p>
+
+<div class="nums" id="nums"></div>
+<div class="split">
+  <section class="box"><h3>تقدّم المشاركات</h3><div id="bars"></div></section>
+  <form class="box" id="win" novalidate><h3>موعد الرحلة</h3><p id="winMsg" role="status"></p>
+    <div><label for="o">تبدأ</label><input id="o" type="datetime-local" required></div><div><label for="c">تنتهي</label><input id="c" type="datetime-local" required></div>
+    <div class="row"><button>حفظ الموعد</button><button type="button" class="alt" id="nowin">بلا موعد</button></div></form>
+</div>
+
+<section class="box"><h3>التكريم والتوثيق</h3>
+  <div class="row"><button id="allCards">طباعة كل البطاقات</button><button id="show">شاشة «كلمات نفخر بها»</button><button class="alt" id="pr">طباعة الكشف</button><a class="btn alt" href="index.html#board" target="_blank">لوحة الفخورات</a></div>
+  <p id="work" role="status">اضغطي الاسم الذي تحته خط لفتح البطاقة.</p></section>
+
+<div class="tools"><input id="q" type="search" placeholder="ابحثي بالاسم" aria-label="ابحثي بالاسم"><select id="cls" aria-label="الفصل"></select></div>
+<table><thead><tr><th>الاسم</th><th>الفصل</th><th>الكلمة</th><th>الحالة</th><th>الدخول والانتهاء</th><th>اللوحة</th><th class="np"></th></tr></thead><tbody id="list"></tbody></table>
+</main>
+
+<dialog id="one"><img id="oneImg" alt="" decoding="sync"><div class="row"><button id="onePrint">طباعة</button><button class="alt" id="oneSave">حفظ صورة</button><button class="alt" id="oneClose">إغلاق</button></div></dialog>
+<div id="stage" hidden><button class="alt" id="stClose">إغلاق</button><h2>كلمات نفخر بها</h2><div id="slide"></div><div class="row"><button class="alt" id="stPrev">السابقة</button><span id="stNo"></span><button class="alt" id="stNext">التالية</button></div></div>
+<div id="sheets"></div>
+
+<script src="config.js?v=24"></script><script src="images.js?v=24"></script><script src="drawings.js?v=24"></script><script src="art.js?v=24"></script><script src="card.js?v=24"></script><script src="teacher.js?v=24"></script></body></html>
